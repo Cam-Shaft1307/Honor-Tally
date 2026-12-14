@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: HonorTally
+## Notes: World PvP tracker: honorable kills on screen, kill and death log, streaks, enemy alerts and KOS.
+## Version: 0.3.0
+## SavedVariables: HonorTallyGlobal
+## SavedVariablesPerCharacter: HonorTallyDB
+
+Core.lua
+Tracker.lua
+Box.lua
+Window.lua
+Commands.lua
