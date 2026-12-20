@@ -15,6 +15,8 @@ ns.CHAR_DEFAULTS = {
     announce = true,
     -- enemy alerts: "all" | "kos" | "off"
     alerts = "all", alertSound = true, alertCooldown = 120,
+    -- map pins for KOS / nemesis sightings; share: "off" | "party" | "guild"
+    pins = true, pinTrack = false, pinShare = "off",
     -- daily HK goal (0 = off)
     goal = 0,
     -- data

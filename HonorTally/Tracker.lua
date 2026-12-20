@@ -144,6 +144,7 @@ local function Alert(info, p)
             ns.Banner(text, nil, 1, 0.2, 0.2)
         end
         if db.alertSound then ns.PlaySoundKit("RAID_WARNING", 8959) end
+        ns.PingSpotted(info, p, kos and "kos" or "nemesis")
     else
         if UIErrorsFrame then UIErrorsFrame:AddMessage("Enemy: " .. desc, 1, 0.55, 0.2) end
         if db.alertSound then ns.PlaySoundKit("TELL_MESSAGE", 3081) end

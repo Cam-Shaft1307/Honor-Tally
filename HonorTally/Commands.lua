@@ -26,6 +26,9 @@ local HELP = {
     "|cffffd100/tally kos list|r - show your KOS list",
     "|cffffd100/tally alerts all / kos / off|r - enemy alerts for everyone, only KOS and nemeses, or none",
     "|cffffd100/tally alertsound on / off|r - sound with enemy alerts",
+    "|cffffd100/tally pins on / off|r - pin the spot on your map when a KOS target or nemesis is seen",
+    "|cffffd100/tally pintrack on / off|r - also show the on-screen arrow to the pin",
+    "|cffffd100/tally share off / party / guild|r - send KOS sightings to your group or guild (they need HonorTally)",
     "|cffffd100/tally announce on / off|r - streak and multi-kill banners",
     "|cffffd100/tally sound on / off / test / master / sfx|r - the kill sound",
     "|cffffd100/tally lock / unlock / show / hide / center / scale <0.5-3>|r - the box",
@@ -77,7 +80,15 @@ SlashCmdList.HONORTALLY = function(msg)
             local names = {}
             for n in pairs(ns.global.kos) do names[#names + 1] = n end
             table.sort(names)
-            ns.Print(#names == 0 and "your KOS list is empty." or ("KOS: " .. table.concat(names, ", ")))
+            if #names == 0 then ns.Print("your KOS list is empty.") return end
+            ns.Print("KOS list:")
+            for _, n in ipairs(names) do
+                local p = ns.FindPlayer(nil, n)
+                local spot = p and p.lastSpot
+                print("  " .. ns.Describe(p or { name = n }) .. (spot
+                    and ("  |cff999999last spotted " .. ns.Ago(spot.t) .. " near|r " .. ns.MapLink(spot.map, spot.x, spot.y))
+                    or ""))
+            end
         else
             local name = rest ~= "" and rest or TargetName()
             if not name then ns.Print("target an enemy player or type /tally kos <name>.") return end
@@ -98,6 +109,15 @@ SlashCmdList.HONORTALLY = function(msg)
     elseif cmd == "alertsound" then
         db.alertSound = OnOff(arg, db.alertSound)
         ns.Print("alert sounds " .. (db.alertSound and "on." or "off."))
+    elseif cmd == "pins" then
+        db.pins = OnOff(arg, db.pins)
+        ns.Print("KOS map pins " .. (db.pins and "on." or "off."))
+    elseif cmd == "pintrack" then
+        db.pinTrack = OnOff(arg, db.pinTrack)
+        ns.Print("on-screen arrow to KOS pins " .. (db.pinTrack and "on." or "off."))
+    elseif cmd == "share" then
+        if arg == "off" or arg == "party" or arg == "guild" then db.pinShare = arg end
+        ns.Print("KOS sightings shared with: " .. ({ off = "nobody", party = "your party or raid", guild = "your guild" })[db.pinShare] .. ".")
     elseif cmd == "announce" then
         db.announce = OnOff(arg, db.announce)
         ns.Print("streak banners " .. (db.announce and "on." or "off."))
