@@ -1,7 +1,7 @@
 -- HonorTally core: saved data, events, shared helpers
 local ADDON_NAME, ns = ...
 ns.ADDON_NAME = ADDON_NAME
-ns.SOUND_KILL = "Interface\\AddOns\\HonorTally\\Media\\Gunshot.ogg"
+ns.SOUND_KILL = "Interface\\AddOns\\HonorTally\\Media\\Intervention.mp3"
 
 local MAX_LOG = 1000      -- kills / deaths kept per character
 local MAX_PLAYERS = 3000  -- enemy players remembered per account

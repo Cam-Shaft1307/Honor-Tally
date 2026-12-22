@@ -65,4 +65,4 @@ WoW: Forever runs on the Midnight client, which blocks addons from the combat lo
 | `Box.lua` | The on-screen counter |
 | `Window.lua` | The tracker window |
 | `Commands.lua` | Slash commands and KOS list |
-| `Media/Gunshot.ogg` | Kill sound |
+| `Media/Intervention.mp3` | Kill sound |
